@@ -3,7 +3,15 @@ layout: page
 title: Infrared Study of Star Formation in Galactic H II Regions
 description: Summer Research Internship • Indian Institute of Space Science and Technology (IIST) (05/2023 - 07/2023)
 img: assets/img/dusttemp_coldens.png
-importance: 4
+importance: 3
+anchor: hii-region-ysos
+card_role: Summer Research Internship
+card_place: Indian Institute of Space Science and Technology (IIST)
+card_dates: 05/2023 – 07/2023
+card_summary: >
+  Identifying and classifying young stellar objects in a Galactic H II region, and mapping dust temperature and column density
+  with pixel-by-pixel SED fitting of Spitzer and Herschel data.
+card_tags: [Spitzer/IRAC, Herschel PACS & SPIRE, SED fitting]
 category: Research
 related_publications: false
 ---
@@ -77,7 +85,7 @@ class="img-fluid rounded z-depth-1"
 
 </div>
 
-<div class="caption">
+<div class="caption" markdown="1">
 
 **The Color-Color Diagram Derived from Spitzer IRAC observations** A popular technique adapted from Megeath et al. (2004) & Allen et al. (2004) for the classification of young stellar objects into their various evolutionary stages (Classes I/II/III).
 
@@ -98,7 +106,7 @@ class="img-fluid rounded z-depth-1"
 
 </div>
 
-<div class="caption">
+<div class="caption" markdown="1">
 
 **Dust temperature and Column Density Maps derived from Herschel PACS and SPIRE observations** The lmfit algorithm for employed for obtaining the pixel-by-pixel best-fit temperatures and column density values. The regions of lower dust temperature and correspondingly higher column densities visible here are typical of Infrared Dark Clouds (IRDCs), which are ideal birthplaces for stars.
 

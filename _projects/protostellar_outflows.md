@@ -4,8 +4,17 @@ title: Protostellar Outflows and Gas Kinematics in Massive Star-forming Regions
 description: Research Internship • Physical Research Laboratory (PRL) (05/2024 – 07/2024)
 img: assets/img/SiO_outflow_channel.png
 importance: 2
+anchor: protostellar-outflows
+card_role: Research Internship
+card_place: Physical Research Laboratory (PRL), Ahmedabad
+card_dates: 05/2024 – 07/2024
+card_summary: >
+  Mapping protostellar cores and bipolar outflows in a young massive star-forming cluster with ALMA Band 7 CO, SiO and CH₃CCH,
+  and deriving outflow masses, energetics and dynamical ages.
+card_tags: [ALMA Band 7, Dendrograms, PV diagrams]
 related_publications: false
 ---
+
 ## Project Supervisor: Dr. Manash Samal (PRL)
 
 ## Overview
@@ -74,7 +83,7 @@ class="img-fluid rounded z-depth-1"
 
 </div>
 
-<div class="caption">
+<div class="caption" markdown="1">
 
 **Compact Sources Identified by the Dendrogram Algorithm** The properties of the compact sources are consistent with intermediate- to high-mass protostellar cores.
 
@@ -95,7 +104,7 @@ class="img-fluid rounded z-depth-1"
 
 </div>
 
-<div class="caption">
+<div class="caption" markdown="1">
 
 **Spectral tracers of Outflows and Cores** (Left) displays the spectral lines tracing outflows (CO j=3-2), jets (SiO j=8-7), and cores (CH₃CCH), plotted over each other. (Right) displays the zoomed-in view of the SiO and CH₃CCH lines. A Clear offset in central wavelengths suggests the influence of Doppler shifts of the core relative to the outflows that need to be taken into account.
 

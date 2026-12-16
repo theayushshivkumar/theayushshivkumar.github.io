@@ -10,13 +10,13 @@ contact_note: >
   Feel free to contact me regarding research opportunities, collaborations, or scientific discussions.
 
 description: >
-  BS–MS graduate in Physics from IISER Thiruvananthapuram. Interested in the physical and chemical evolution of protoplanetary disks and the early stages of star and planet formation using multi-wavelength observations from JWST/MIRI, Keck/NIRSPEC, CFHT/ESPaDOnS, ALMA, and TESS, to name a few.
+  BS–MS graduate in Physics from IISER Thiruvananthapuram, working between observational and computational astrophysics: multi-wavelength observations (JWST/MIRI, ALMA, VLT, Keck, TESS) combined with modelling and radiative-transfer simulations to study star-forming environments, protoplanetary disks and the conditions for planet formation.
 
 footer_text: >
   © Ayush Shivkumar.
   Hosted on <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
 
-keywords: astrophysics, astronomy, protoplanetary disks, star formation, ALMA, JWST, spectroscopy
+keywords: astrophysics, astronomy, star formation, planet formation, protoplanetary disks, radiative transfer, simulations, ALMA, JWST, spectroscopy
 
 lang: en
 
@@ -348,8 +348,8 @@ display_categories: ["external-services"] # these categories will be displayed o
 # -----------------------------------------------------------------------------
 
 scholar:
-  last_name: [Einstein]
-  first_name: [Albert, A.]
+  last_name: [Shivkumar]
+  first_name: [Ayush, A.]
 
   style: apa
   locale: en
