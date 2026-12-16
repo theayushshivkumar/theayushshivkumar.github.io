@@ -1,13 +1,13 @@
 ---
 layout: page
 title: Investigating the E<sub>peak</sub>–&alpha; Correlation in Gamma-Ray Burst Spectra
-description: Minor Degree Project • IISER Thiruvananthapuram (01/2025 – 10/2025) • Published in The Astrophysical Journal (2026/10/16)
+description: Minor Degree Project • IISER Thiruvananthapuram (01/2025 – 06/2025) • Published in The Astrophysical Journal (2026/10/16)
 img: assets/img/Epeak-alpha_correlation.png
-importance: 3
+importance: 4
 anchor: grb-epeak-alpha
 card_role: Minor Degree Project
 card_place: IISER Thiruvananthapuram
-card_dates: 01/2025 – 10/2025
+card_dates: 01/2025 – 06/2025
 card_summary: >
   A bottom-up radiative model showing that the observed E<sub>peak</sub>–α correlation in gamma-ray burst prompt emission arises
   naturally from optically thin inverse Compton scattering.

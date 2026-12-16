@@ -3,7 +3,7 @@ layout: page
 title: Infrared Study of Star Formation in Galactic H II Regions
 description: Summer Research Internship • Indian Institute of Space Science and Technology (IIST) (05/2023 - 07/2023)
 img: assets/img/dusttemp_coldens.png
-importance: 4
+importance: 3
 anchor: hii-region-ysos
 card_role: Summer Research Internship
 card_place: Indian Institute of Space Science and Technology (IIST)
