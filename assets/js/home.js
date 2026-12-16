@@ -269,7 +269,7 @@
   /* ---------------------------------------------------- PROJECT PANEL */
   var panel = document.getElementById("project-panel");
   var panelBody = panel.querySelector("[data-panel-body]");
-  var panelPage = panel.querySelector("[data-panel-page]");
+  var panelSlot = panel.querySelector("[data-panel-slot]");
 
   function openProject(id, fromHash) {
     var tpl = document.getElementById("tpl-" + id);
@@ -277,9 +277,10 @@
     panelBody.innerHTML = "";
     panelBody.appendChild(tpl.content.cloneNode(true));
     panelBody.scrollTop = 0;
-    // only accept a site-relative or http(s) URL for the "Open as page" link
-    var pageUrl = tpl.getAttribute("data-url") || "";
-    panelPage.href = /^(\/(?!\/)|https?:\/\/)/.test(pageUrl) ? pageUrl : "#";
+    // move this project's "Open as page" link (written at build time) into the top bar
+    var pageLink = panelBody.querySelector("[data-panel-page]");
+    panelSlot.textContent = "";
+    if (pageLink) panelSlot.appendChild(pageLink);
     // let figures load lazily inside the panel and fall back from missing webp sizes
     panelBody.querySelectorAll("img").forEach(function (img) {
       img.loading = "lazy";
@@ -374,15 +375,9 @@
         renderPdf();
       })
       .catch(function () {
-        // build the fallback with DOM methods rather than HTML strings
-        var link = document.createElement("a");
-        link.href = pagesEl.getAttribute("data-src");
-        link.target = "_blank";
-        link.rel = "noopener";
-        link.textContent = "Open the PDF";
-        statusEl.textContent = "The CV preview couldn’t load here. ";
-        statusEl.appendChild(link);
-        statusEl.appendChild(document.createTextNode(" instead."));
+        // show the fallback message, whose link is written at build time
+        statusEl.hidden = true;
+        cv.querySelector("[data-cv-fallback]").hidden = false;
       });
   }
 

@@ -251,7 +251,10 @@ permalink: /
         </div>
 
         {% comment %} Full project write-ups, shown in the overlay panel {% endcomment %} {% for p in projects %}
-        <template id="tpl-{{ p.anchor }}" data-url="{{ p.url | relative_url }}">
+        <template id="tpl-{{ p.anchor }}">
+          <a class="panel__permalink" href="{{ p.url | relative_url }}" target="_blank" rel="noopener" data-panel-page
+            ><i class="fa-solid fa-up-right-from-square"></i> Open as page</a
+          >
           <header class="panel__head">
             <p class="project__meta">
               <span>{{ p.card_dates }}</span>
@@ -391,9 +394,7 @@ permalink: /
       <div class="overlay__backdrop" data-close></div>
       <div class="panel" tabindex="-1">
         <div class="panel__bar">
-          <a class="panel__permalink" href="#" target="_blank" rel="noopener" data-panel-page
-            ><i class="fa-solid fa-up-right-from-square"></i> Open as page</a
-          >
+          <span data-panel-slot></span>
           <button type="button" class="icon-btn" aria-label="Close" data-close><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div class="panel__scroll" data-panel-body></div>
@@ -421,6 +422,9 @@ permalink: /
         </div>
         <div class="cv__pages" data-cv-pages data-src="{{ cv_pdf }}">
           <p class="cv__status" data-cv-status>Loading CV…</p>
+          <p class="cv__status" data-cv-fallback hidden>
+            The CV preview couldn’t load here. <a href="{{ cv_pdf }}" target="_blank" rel="noopener">Open the PDF</a> instead.
+          </p>
         </div>
       </div>
     </div>
