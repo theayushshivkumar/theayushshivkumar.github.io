@@ -5,8 +5,8 @@ permalink: /
 ---
 
 {%- assign h = site.data.home -%} {%- assign s = site.data.socials -%} {%- assign tpl = site.third_party_libraries -%} {%- capture vtok -%}{% raw
-%}{{version}}{% endraw %}{%- endcapture -%} {%- assign projects = site.projects | sort: "importance" -%} {%- assign cv_pdf =
-"/assets/pdf/AyushShivkumar_CV_2026.pdf" | relative_url -%} {%- capture socials_html -%}
+%}{{version}}{% endraw %}{%- endcapture -%} {%- assign projects = site.projects | sort: "importance" -%} {%- assign cv_pdf = h.cv | relative_url -%}
+{%- capture socials_html -%}
 <li>
   <a href="mailto:{{ s.email }}" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
 </li>
@@ -144,30 +144,8 @@ permalink: /
 
           <div class="about">
             <div class="about__bio reveal">
-              <p class="lead">
-                Hello, and welcome! I am an early-career astrophysicist interested in using observations to uncover the physical processes governing
-                the formation and evolution of stars and planetary systems.
-              </p>
-              <p>
-                I recently graduated with a <strong>BS–MS (Integrated Bachelor’s + Master’s) in Physics</strong> from the
-                <strong>Indian Institute of Science Education and Research (IISER) Thiruvananthapuram</strong>, with a minor in Data Science. My
-                research focuses on <strong>star and planet formation</strong>, particularly the physical and chemical evolution of protoplanetary
-                disks. I am especially interested in how accretion, disk chemistry and gas dynamics shape the environments where planets form, using
-                multi-wavelength observations from facilities such as <strong>JWST/MIRI</strong>, <strong>VLT</strong>,
-                <strong>CFHT/ESPaDOnS</strong>, <strong>Keck/NIRSPEC</strong>, <strong>ALMA</strong> and <strong>TESS</strong>. I enjoy combining
-                spectroscopy, photometry and modelling to connect observational signatures with the underlying astrophysics.
-              </p>
-              <p>
-                Apart from research, I thoroughly enjoy writing about science, technology, and whatever else scratches my brain on my
-                <a href="https://ayush19shiv.wixsite.com/website" target="_blank" rel="noopener">personal blog</a>. I spend most of my free time
-                listening to music, watching science videos, tuning in to podcasts, yapping with friends and family, and watching other people play
-                video games, a strange comfort of mine since I was very little! I enjoy critically analysing the books, films, podcasts and games I
-                consume, a habit that has made its way into how I do research too.
-              </p>
-              <p>
-                I am currently seeking <strong>PhD opportunities</strong> in observational astrophysics, with a focus on protoplanetary disks, star
-                formation and circumstellar environments using high-resolution spectroscopy and molecular line modelling.
-              </p>
+              <p class="lead">{{ h.about.intro }}</p>
+              {{ h.about.bio | markdownify }}
               <ul class="facts">
                 <li><i class="fa-solid fa-location-dot"></i> {{ h.about.location }}</li>
                 <li><i class="fa-solid fa-graduation-cap"></i> {{ h.about.status }}</li>

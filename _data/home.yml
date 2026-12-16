@@ -11,7 +11,32 @@ hero:
   background: assets/img/hero_disk.jpg
   background_credit: "Background: artist’s impression of a young star and its planet-forming disk · ESO/L. Calçada"
 
+# Your CV. To update it, replace this PDF (or upload a new one and change the path).
+cv: /assets/pdf/AyushShivkumar_CV_2026.pdf
+
 about:
+  # Large opening sentence of the About section
+  intro: >
+    Hello, and welcome! I am an early-career astrophysicist interested in using observations to uncover the physical
+    processes governing the formation and evolution of stars and planetary systems.
+  # The paragraphs below it. Markdown works: **bold**, [link text](https://...), blank line = new paragraph.
+  bio: |
+    I recently graduated with a **BS–MS (Integrated Bachelor’s + Master’s) in Physics** from the **Indian Institute of
+    Science Education and Research (IISER) Thiruvananthapuram**, with a minor in Data Science. My research focuses on
+    **star and planet formation**, particularly the physical and chemical evolution of protoplanetary disks. I am especially
+    interested in how accretion, disk chemistry and gas dynamics shape the environments where planets form, using
+    multi-wavelength observations from facilities such as **JWST/MIRI**, **VLT**, **CFHT/ESPaDOnS**, **Keck/NIRSPEC**,
+    **ALMA** and **TESS**. I enjoy combining spectroscopy, photometry and modelling to connect observational signatures
+    with the underlying astrophysics.
+
+    Apart from research, I thoroughly enjoy writing about science, technology, and whatever else scratches my brain on my
+    [personal blog](https://ayush19shiv.wixsite.com/website). I spend most of my free time listening to music, watching
+    science videos, tuning in to podcasts, yapping with friends and family, and watching other people play video games, a
+    strange comfort of mine since I was very little! I enjoy critically analysing the books, films, podcasts and games I
+    consume, a habit that has made its way into how I do research too.
+
+    I am currently seeking **PhD opportunities** in observational astrophysics, with a focus on protoplanetary disks, star
+    formation and circumstellar environments using high-resolution spectroscopy and molecular line modelling.
   location: "Based in India"
   status: "Seeking PhD positions in observational astrophysics"
   interests:
