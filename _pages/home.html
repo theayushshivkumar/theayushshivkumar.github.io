@@ -1,0 +1,408 @@
+---
+layout: null
+title: Home
+permalink: /
+---
+
+{%- assign h = site.data.home -%} {%- assign s = site.data.socials -%} {%- assign tpl = site.third_party_libraries -%} {%- capture vtok -%}{% raw
+%}{{version}}{% endraw %}{%- endcapture -%} {%- assign projects = site.projects | sort: "importance" -%} {%- assign cv_pdf =
+"/assets/pdf/AyushShivkumar_CV_2026.pdf" | relative_url -%} {%- capture socials_html -%}
+<li>
+  <a href="mailto:{{ s.email }}" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+</li>
+<li>
+  <a href="https://scholar.google.com/citations?user={{ s.scholar_userid }}" target="_blank" rel="noopener" aria-label="Google Scholar"
+    ><i class="ai ai-google-scholar"></i
+  ></a>
+</li>
+<li>
+  <a href="https://orcid.org/{{ s.orcid_id }}" target="_blank" rel="noopener" aria-label="ORCID"><i class="ai ai-orcid"></i></a>
+</li>
+<li>
+  <a href="https://github.com/{{ s.github_username }}" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+</li>
+<li>
+  <a href="https://www.linkedin.com/in/{{ s.linkedin_username }}" target="_blank" rel="noopener" aria-label="LinkedIn"
+    ><i class="fa-brands fa-linkedin-in"></i
+  ></a>
+</li>
+{%- endcapture -%} {%- capture full_name -%}{{ site.first_name }} {{ site.last_name }}{%- endcapture -%}
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ full_name }} · Astrophysics</title>
+    <meta name="description" content="{{ site.description | strip_newlines | strip }}" />
+    <meta name="keywords" content="{{ site.keywords }}" />
+    <meta name="author" content="{{ full_name }}" />
+    <meta name="theme-color" content="#070b16" />
+    <link rel="canonical" href="{{ site.url }}{{ site.baseurl }}/" />
+    <meta property="og:title" content="{{ full_name }} · Astrophysics" />
+    <meta property="og:description" content="{{ site.description | strip_newlines | strip }}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="{{ site.url }}{{ site.baseurl }}/" />
+    <meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/{{ h.hero.photo }}" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>{{ site.icon }}</text></svg>"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ tpl.fontawesome.url.css | replace: vtok, tpl.fontawesome.version }}"
+      integrity="{{ tpl.fontawesome.integrity.css }}"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ tpl.academicons.url.css | replace: vtok, tpl.academicons.version }}"
+      integrity="{{ tpl.academicons.integrity.css }}"
+      crossorigin="anonymous"
+    />
+    <link rel="preload" as="image" href="{{ h.hero.background | replace: '.jpg', '-1400.webp' | relative_url }}" type="image/webp" />
+    <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url | bust_file_cache }}" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#about">Skip to content</a>
+    <canvas class="starfield" aria-hidden="true"></canvas>
+
+    <!-- ============================== NAV ============================== -->
+    <header class="nav" data-nav>
+      <div class="nav__inner">
+        <a class="nav__brand" href="#top">{{ site.first_name }} <span>{{ site.last_name }}</span></a>
+        <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links" data-nav-toggle>
+          <span></span><span></span><span></span>
+        </button>
+        <nav id="nav-links" class="nav__links" aria-label="Sections">
+          <a href="#about" data-section-link>About</a>
+          <a href="#research" data-section-link>Research</a>
+          <a href="#publications" data-section-link>Publications</a>
+          <a href="#education" data-section-link>Education</a>
+          <a href="#skills" data-section-link>Skills</a>
+          <a href="#contact" data-section-link>Contact</a>
+          <button type="button" class="nav__cv" data-open-cv><i class="fa-regular fa-file-lines"></i> CV</button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- ============================== HERO ============================== -->
+      <section class="hero" id="top" aria-label="Introduction">
+        <div class="hero__bg" aria-hidden="true">
+          <picture>
+            <source
+              type="image/webp"
+              srcset="{{ h.hero.background | replace: '.jpg', '-800.webp' | relative_url }} 800w, {{ h.hero.background | replace: '.jpg', '-1400.webp' | relative_url }} 1400w, {{ h.hero.background | relative_url }} 2000w"
+              sizes="100vw"
+            />
+            <img src="{{ h.hero.background | relative_url }}" alt="" data-parallax fetchpriority="high" />
+          </picture>
+        </div>
+        <div class="hero__shade" aria-hidden="true"></div>
+
+        <div class="hero__content container">
+          <div class="hero__text" data-hero-fade>
+            <p class="eyebrow">{{ h.hero.role }}</p>
+            <h1>{{ h.hero.greeting }}</h1>
+            <p class="hero__pitch">{{ h.hero.pitch }}</p>
+            <div class="hero__actions">
+              <a class="btn btn--gold" href="#research">View Research <i class="fa-solid fa-arrow-down"></i></a>
+              <button type="button" class="btn btn--ghost" data-open-cv>View CV <i class="fa-regular fa-file-lines"></i></button>
+            </div>
+            <ul class="socials socials--hero" aria-label="Profiles">
+              {{ socials_html }}
+            </ul>
+          </div>
+
+          <div class="hero__portrait" data-hero-fade>
+            <div class="orbit" aria-hidden="true"><span class="orbit__planet"></span></div>
+            <div class="portrait">
+              <img src="{{ h.hero.photo | relative_url }}" alt="Portrait of {{ full_name }}" width="766" height="1024" />
+            </div>
+          </div>
+        </div>
+
+        <a class="scroll-cue" href="#about" aria-label="Scroll to About"><span></span></a>
+        <p class="hero__credit">{{ h.hero.background_credit }}</p>
+      </section>
+
+      <!-- ============================== ABOUT ============================== -->
+      <section class="section" id="about">
+        <div class="container">
+          <header class="section__head reveal">
+            <span class="section__num">01</span>
+            <h2>About</h2>
+          </header>
+
+          <div class="about">
+            <div class="about__bio reveal">
+              <p class="lead">
+                Hello, and welcome! I am an early-career astrophysicist interested in using observations to uncover the physical processes governing
+                the formation and evolution of stars and planetary systems.
+              </p>
+              <p>
+                I recently graduated with a <strong>BS–MS (Integrated Bachelor’s + Master’s) in Physics</strong> from the
+                <strong>Indian Institute of Science Education and Research (IISER) Thiruvananthapuram</strong>, with a minor in Data Science. My
+                research focuses on <strong>star and planet formation</strong>, particularly the physical and chemical evolution of protoplanetary
+                disks. I am especially interested in how accretion, disk chemistry and gas dynamics shape the environments where planets form, using
+                multi-wavelength observations from facilities such as <strong>JWST/MIRI</strong>, <strong>VLT</strong>,
+                <strong>CFHT/ESPaDOnS</strong>, <strong>Keck/NIRSPEC</strong>, <strong>ALMA</strong> and <strong>TESS</strong>. I enjoy combining
+                spectroscopy, photometry and modelling to connect observational signatures with the underlying astrophysics.
+              </p>
+              <p>
+                Apart from research, I thoroughly enjoy writing about science, technology, and whatever else scratches my brain on my
+                <a href="https://ayush19shiv.wixsite.com/website" target="_blank" rel="noopener">personal blog</a>. I spend most of my free time
+                listening to music, watching science videos, tuning in to podcasts, yapping with friends and family, and watching other people play
+                video games, a strange comfort of mine since I was very little! I enjoy critically analysing the books, films, podcasts and games I
+                consume, a habit that has made its way into how I do research too.
+              </p>
+              <p>
+                I am currently seeking <strong>PhD opportunities</strong> in observational astrophysics, with a focus on protoplanetary disks, star
+                formation and circumstellar environments using high-resolution spectroscopy and molecular line modelling.
+              </p>
+              <ul class="facts">
+                <li><i class="fa-solid fa-location-dot"></i> {{ h.about.location }}</li>
+                <li><i class="fa-solid fa-graduation-cap"></i> {{ h.about.status }}</li>
+              </ul>
+            </div>
+
+            <div class="about__interests">
+              <h3 class="subhead reveal">Research interests</h3>
+              <div class="interest-grid">
+                {% for it in h.about.interests %}
+                <article class="interest reveal" style="--d: {{ forloop.index0 | times: 80 }}ms">
+                  <i class="{{ it.icon }}" aria-hidden="true"></i>
+                  <h4>{{ it.title }}</h4>
+                  <p>{{ it.text }}</p>
+                </article>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== RESEARCH ============================== -->
+      <section class="section section--alt" id="research">
+        <div class="container">
+          <header class="section__head reveal">
+            <span class="section__num">02</span>
+            <h2>Research</h2>
+            <p class="section__sub">Click a project to read the full write-up, methods and figures.</p>
+          </header>
+
+          <div class="projects">
+            {% for p in projects %}
+            <article class="project{% if p.featured %} project--featured{% endif %} reveal" style="--d: {{ forloop.index0 | times: 90 }}ms">
+              <a class="project__link" href="#{{ p.anchor }}" data-open-project="{{ p.anchor }}" aria-haspopup="dialog">
+                <div class="project__media">
+                  <img
+                    src="{{ p.img | replace: '.png', '-800.webp' | relative_url }}"
+                    alt=""
+                    loading="lazy"
+                    onerror="this.onerror=null;this.src='{{ p.img | relative_url }}'"
+                  />
+                  {% if p.featured %}<span class="project__flag">Current focus</span>{% endif %}
+                </div>
+                <div class="project__body">
+                  <p class="project__meta">
+                    <span>{{ p.card_dates }}</span>
+                    {% if p.card_badge %}<span class="badge"><i class="fa-solid fa-award"></i> {{ p.card_badge }}</span>{% endif %}
+                  </p>
+                  <h3>{{ p.title }}</h3>
+                  <p class="project__role">{{ p.card_role }} · {{ p.card_place }}</p>
+                  <p class="project__summary">{{ p.card_summary }}</p>
+                  <ul class="chips">
+                    {% for t in p.card_tags %}
+                    <li>{{ t }}</li>
+                    {% endfor %}
+                  </ul>
+                  <span class="project__more">Read more <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+              </a>
+            </article>
+            {% endfor %}
+          </div>
+        </div>
+
+        {% comment %} Full project write-ups, shown in the overlay panel {% endcomment %} {% for p in projects %}
+        <template id="tpl-{{ p.anchor }}" data-url="{{ p.url | relative_url }}">
+          <header class="panel__head">
+            <p class="project__meta">
+              <span>{{ p.card_dates }}</span>
+              {% if p.card_badge %}<span class="badge"><i class="fa-solid fa-award"></i> {{ p.card_badge }}</span>{% endif %}
+            </p>
+            <h2 id="panel-title">{{ p.title }}</h2>
+            <p class="project__role">{{ p.card_role }} · {{ p.card_place }}</p>
+            <ul class="chips">
+              {% for t in p.card_tags %}
+              <li>{{ t }}</li>
+              {% endfor %}
+            </ul>
+          </header>
+          <div class="prose">{{ p.content }}</div>
+        </template>
+        {% endfor %}
+      </section>
+
+      <!-- ============================== PUBLICATIONS ============================== -->
+      <section class="section" id="publications">
+        <div class="container">
+          <header class="section__head reveal">
+            <span class="section__num">03</span>
+            <h2>Publications</h2>
+          </header>
+          <div class="pubs reveal">{% bibliography --file papers %}</div>
+          <p class="pubs__more reveal">
+            <a href="https://scholar.google.com/citations?user={{ s.scholar_userid }}" target="_blank" rel="noopener"
+              ><i class="ai ai-google-scholar"></i> Google Scholar</a
+            >
+            <a href="https://orcid.org/{{ s.orcid_id }}" target="_blank" rel="noopener"><i class="ai ai-orcid"></i> ORCID</a>
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================== EDUCATION ============================== -->
+      <section class="section section--alt" id="education">
+        <div class="container">
+          <header class="section__head reveal">
+            <span class="section__num">04</span>
+            <h2>Education &amp; CV</h2>
+          </header>
+
+          <div class="edu">
+            <ol class="timeline">
+              {% for e in h.education %}
+              <li class="timeline__item reveal" style="--d: {{ forloop.index0 | times: 90 }}ms">
+                <span class="timeline__dates">{{ e.dates }}</span>
+                <h3>{{ e.degree }}</h3>
+                <p class="timeline__place">{{ e.place }}</p>
+                <p>{{ e.detail }}</p>
+              </li>
+              {% endfor %}
+            </ol>
+
+            <div class="edu__side">
+              <h3 class="subhead reveal">Honours</h3>
+              {% for a in h.awards %}
+              <article class="award reveal" style="--d: {{ forloop.index0 | times: 90 }}ms">
+                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                <div>
+                  <h4>{{ a.title }} <span>{{ a.dates }}</span></h4>
+                  <p>{{ a.detail }}</p>
+                </div>
+              </article>
+              {% endfor %}
+
+              <div class="cv-card reveal">
+                <div>
+                  <h4>Curriculum Vitae</h4>
+                  <p>Full CV with research experience, skills and references.</p>
+                </div>
+                <div class="cv-card__actions">
+                  <button type="button" class="btn btn--gold" data-open-cv>View CV</button>
+                  <a class="btn btn--ghost" href="{{ cv_pdf }}" download><i class="fa-solid fa-download"></i> Download</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== SKILLS ============================== -->
+      <section class="section" id="skills">
+        <div class="container">
+          <header class="section__head reveal">
+            <span class="section__num">05</span>
+            <h2>Skills &amp; Facilities</h2>
+          </header>
+          <div class="skills">
+            {% for g in h.skills %}
+            <article class="skill reveal" style="--d: {{ forloop.index0 | times: 80 }}ms">
+              <h3><i class="{{ g.icon }}" aria-hidden="true"></i> {{ g.title }}</h3>
+              <ul class="chips">
+                {% for i in g.items %}
+                <li>{{ i }}</li>
+                {% endfor %}
+              </ul>
+            </article>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== CONTACT ============================== -->
+      <section class="section section--contact" id="contact">
+        <div class="container contact reveal">
+          <span class="section__num">06</span>
+          <h2>Let’s talk science</h2>
+          <p>{{ h.contact.note }}</p>
+          <a class="contact__email" href="mailto:{{ h.contact.email }}">{{ h.contact.email }}</a>
+          <p class="contact__phone"><a href="tel:{{ h.contact.phone | remove: ' ' }}">{{ h.contact.phone }}</a></p>
+          <ul class="socials" aria-label="Profiles">
+            {{ socials_html }}
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>© {{ site.time | date: '%Y' }} {{ full_name }} · Hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
+        <a href="#top" class="footer__top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+      </div>
+    </footer>
+
+    <!-- ============================== PROJECT PANEL ============================== -->
+    <div class="overlay" id="project-panel" role="dialog" aria-modal="true" aria-labelledby="panel-title" hidden>
+      <div class="overlay__backdrop" data-close></div>
+      <div class="panel" tabindex="-1">
+        <div class="panel__bar">
+          <a class="panel__permalink" href="#" target="_blank" rel="noopener" data-panel-page
+            ><i class="fa-solid fa-up-right-from-square"></i> Open as page</a
+          >
+          <button type="button" class="icon-btn" aria-label="Close" data-close><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="panel__scroll" data-panel-body></div>
+      </div>
+    </div>
+
+    <!-- ============================== CV VIEWER ============================== -->
+    <div class="overlay overlay--cv" id="cv-viewer" role="dialog" aria-modal="true" aria-label="Curriculum Vitae" hidden>
+      <div class="overlay__backdrop" data-close></div>
+      <div class="cv">
+        <div class="cv__bar">
+          <span class="cv__title"><i class="fa-regular fa-file-lines"></i> Curriculum Vitae</span>
+          <div class="cv__zoom" role="group" aria-label="Zoom">
+            <button type="button" class="icon-btn" aria-label="Zoom out" data-zoom="-1"><i class="fa-solid fa-minus"></i></button>
+            <span data-zoom-label>100%</span>
+            <button type="button" class="icon-btn" aria-label="Zoom in" data-zoom="1"><i class="fa-solid fa-plus"></i></button>
+          </div>
+          <div class="cv__actions">
+            <a class="btn btn--gold btn--sm" href="{{ cv_pdf }}" download><i class="fa-solid fa-download"></i> <span>Download</span></a>
+            <a class="icon-btn" href="{{ cv_pdf }}" target="_blank" rel="noopener" aria-label="Open in new tab"
+              ><i class="fa-solid fa-up-right-from-square"></i
+            ></a>
+            <button type="button" class="icon-btn" aria-label="Close" data-close><i class="fa-solid fa-xmark"></i></button>
+          </div>
+        </div>
+        <div class="cv__pages" data-cv-pages data-src="{{ cv_pdf }}">
+          <p class="cv__status" data-cv-status>Loading CV…</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      window.HOME = { pdfjs: "{{ '/assets/js/pdfjs/' | relative_url }}" };
+    </script>
+    <script src="{{ '/assets/js/home.js' | relative_url | bust_file_cache }}" defer></script>
+  </body>
+</html>

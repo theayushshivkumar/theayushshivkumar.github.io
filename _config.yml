@@ -348,8 +348,8 @@ display_categories: ["external-services"] # these categories will be displayed o
 # -----------------------------------------------------------------------------
 
 scholar:
-  last_name: [Einstein]
-  first_name: [Albert, A.]
+  last_name: [Shivkumar]
+  first_name: [Ayush, A.]
 
   style: apa
   locale: en

@@ -1,0 +1,104 @@
+# Content for the single-page home (_pages/home.html).
+# Edit text here; the page layout picks it up automatically.
+
+hero:
+  greeting: "Hi, I’m Ayush."
+  role: "Observational astrophysicist · star & planet formation"
+  pitch: >
+    I use multi-wavelength spectroscopy, from JWST/MIRI to ALMA, to study how protoplanetary disks
+    evolve and build the environments in which planets form. Currently seeking PhD positions.
+  photo: assets/img/profile_2026.jpg
+  background: assets/img/hero_disk.jpg
+  background_credit: "Background: artist’s impression of a young star and its planet-forming disk · ESO/L. Calçada"
+
+about:
+  location: "Based in India"
+  status: "Seeking PhD positions in observational astrophysics"
+  interests:
+    - icon: fa-solid fa-circle-nodes
+      title: Inner-disk chemistry
+      text: Molecular gas (H₂O, OH, CO) in the terrestrial planet-forming zone, probed with JWST/MIRI and LTE slab models.
+    - icon: fa-solid fa-wave-square
+      title: Accretion & variability
+      text: How accretion and stellar irradiation shape the disk over days to years, using multi-epoch spectra and TESS light curves.
+    - icon: fa-solid fa-wind
+      title: Outflows & feedback
+      text: Protostellar jets, molecular outflows and the kinematics of dense gas in young star-forming regions with ALMA.
+    - icon: fa-solid fa-satellite-dish
+      title: Multi-wavelength spectroscopy
+      text: Combining optical, infrared and (sub)millimetre data to connect observed signatures to the underlying physics.
+
+education:
+  - degree: BS–MS Dual Degree in Physics
+    detail: Integrated Bachelor’s + Master’s · Minor in Data Science · CGPA 8.89/10
+    place: Indian Institute of Science Education and Research (IISER) Thiruvananthapuram, Kerala, India
+    dates: 2021 – 2026
+  - degree: Secondary & Higher Secondary Education
+    detail: A-level equivalent · 90% (Secondary), 96.8% (Higher Secondary)
+    place: Indian School Al Wadi Al Kabir (Oman) & RJ Thakur Junior College of Science (India)
+    dates: – 2021
+
+awards:
+  - title: INSPIRE-SHE Scholarship
+    detail: Department of Science & Technology, Govt. of India. Awarded to the top 1% of science students nationwide.
+    dates: 2021 – 2026
+  - title: ZTF Summer School 2024
+    detail: Zwicky Transient Facility & University of Minnesota. Selected as one of 70 online participants worldwide to apply ML to transient detection and classification.
+    dates: 2024
+
+skills:
+  - title: Facilities & data
+    icon: fa-solid fa-satellite
+    items:
+      - JWST/MIRI MRS
+      - VLT/X-shooter
+      - CFHT/ESPaDOnS
+      - Keck/NIRSPEC
+      - ALMA Band 7
+      - TESS
+      - Spitzer/IRAC
+      - Herschel PACS & SPIRE
+      - Fermi-GBM
+      - 2MASS
+  - title: Techniques
+    icon: fa-solid fa-chart-line
+    items:
+      - Spectral line analysis & continuum fitting
+      - LTE slab modelling (H₂O, OH, CO)
+      - Accretion diagnostics
+      - Time-series & period search (GLS, PDM, wavelets)
+      - SED construction & fitting
+      - Joint-likelihood & MCMC fitting
+      - Moment maps & PV analysis
+      - Radiative-transfer simulations
+  - title: Software & packages
+    icon: fa-solid fa-code
+    items:
+      - Python (advanced)
+      - LaTeX
+      - JWST Calibration Pipeline
+      - iris
+      - specutils
+      - spectral-cube
+      - astrodendro
+      - Lightkurve
+      - PyAstronomy
+      - 3ML
+      - LMFIT
+      - TOPCAT
+      - SAOImage DS9
+      - VOSA
+  - title: Languages
+    icon: fa-solid fa-language
+    items:
+      - English (IELTS 8.5, C2)
+      - Tamil
+      - Hindi
+      - French (basic)
+
+contact:
+  note: >
+    I’m currently applying for PhD positions in observational astrophysics. Feel free to reach out about
+    research opportunities, collaborations or scientific discussions.
+  email: ayush19shiv@gmail.com
+  phone: "+91 9136111713"
