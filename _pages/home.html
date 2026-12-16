@@ -124,6 +124,7 @@ permalink: /
 
           <div class="hero__portrait" data-hero-fade>
             <div class="orbit" aria-hidden="true"><span class="orbit__planet"></span></div>
+            <canvas class="orbit__canvas" aria-hidden="true" data-orbit></canvas>
             <div class="portrait">
               <img src="{{ h.hero.photo | relative_url }}" alt="Portrait of {{ full_name }}" width="766" height="1024" />
             </div>
@@ -147,7 +148,7 @@ permalink: /
               <p class="lead">{{ h.about.intro }}</p>
               {{ h.about.bio | markdownify }}
               <ul class="facts">
-                <li><i class="fa-solid fa-location-dot"></i> {{ h.about.location }}</li>
+                <li><i class="fa-solid fa-earth-asia"></i> {{ h.about.location }}</li>
                 <li><i class="fa-solid fa-graduation-cap"></i> {{ h.about.status }}</li>
               </ul>
             </div>
@@ -157,7 +158,45 @@ permalink: /
               <div class="interest-grid">
                 {% for it in h.about.interests %}
                 <article class="interest reveal" style="--d: {{ forloop.index0 | times: 80 }}ms">
+                  {%- case it.svg -%} {%- when "disk" -%}
+                  <svg class="glyph" viewBox="0 0 84 48" aria-hidden="true">
+                    <defs>
+                      <radialGradient id="g-star">
+                        <stop offset="0" stop-color="#fff6dc" />
+                        <stop offset=".45" stop-color="#f2c97c" />
+                        <stop offset="1" stop-color="#f2c97c" stop-opacity="0" />
+                      </radialGradient>
+                    </defs>
+                    <ellipse cx="42" cy="34" rx="31" ry="8.5" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="1.1" />
+                    <ellipse cx="42" cy="34" rx="21.5" ry="5.6" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity=".75" />
+                    <ellipse cx="42" cy="34" rx="12" ry="3" fill="none" stroke="currentColor" stroke-width=".9" stroke-opacity=".55" />
+                    <circle cx="42" cy="34" r="7" fill="url(#g-star)" />
+                    <circle cx="42" cy="34" r="2.2" fill="#fff6dc" />
+                    <g class="glyph__mol" stroke="currentColor" stroke-width=".9" fill="currentColor" fill-opacity=".1">
+                      <circle cx="11" cy="11" r="8.6" />
+                      <circle cx="42" cy="10" r="8.6" />
+                      <circle cx="73" cy="11" r="9.6" />
+                    </g>
+                    <g class="glyph__txt" text-anchor="middle" font-size="6.6" font-weight="600">
+                      <text x="11" y="13.3">CO</text>
+                      <text x="42" y="12.6">H₂O</text>
+                      <text x="73" y="13.3">HCN</text>
+                    </g>
+                  </svg>
+                  {%- when "lines" -%}
+                  <svg class="glyph" viewBox="0 0 84 48" aria-hidden="true">
+                    <g stroke="currentColor" stroke-opacity=".3" stroke-width=".8" stroke-dasharray="1.5 2">
+                      <path d="M2 40H26M30 40H54M58 40H82" />
+                    </g>
+                    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2 40H9C11.5 40 12 6 14 6S16.5 40 19 40H26" />
+                      <path d="M30 40H33C35 40 35.5 47 37 47S39 40 40.5 37C42 32 43 15 45 15S47.6 40 50 40H54" />
+                      <path d="M58 40H60.5C62.5 40 63 17 65 17S67.4 29 70 29 73 17 75 17 77.5 40 79.5 40H82" />
+                    </g>
+                  </svg>
+                  {%- else -%}
                   <i class="{{ it.icon }}" aria-hidden="true"></i>
+                  {%- endcase %}
                   <h4>{{ it.title }}</h4>
                   <p>{{ it.text }}</p>
                 </article>
@@ -323,7 +362,15 @@ permalink: /
           <span class="section__num">06</span>
           <h2>Let’s talk science</h2>
           <p>{{ h.contact.note }}</p>
-          <a class="contact__email" href="mailto:{{ h.contact.email }}">{{ h.contact.email }}</a>
+          <div class="email">
+            <span class="contact__email" tabindex="0" title="Right-click to copy" data-email="{{ h.contact.email }}">{{ h.contact.email }}</span>
+            <button type="button" class="icon-btn" aria-label="Copy email address" data-copy-email><i class="fa-regular fa-copy"></i></button>
+          </div>
+          <div class="ctx" role="menu" hidden data-email-menu>
+            <button type="button" role="menuitem" data-copy-email><i class="fa-regular fa-copy"></i> Copy email address</button>
+            <a role="menuitem" href="mailto:{{ h.contact.email }}"><i class="fa-regular fa-envelope"></i> Send an email</a>
+          </div>
+          <p class="toast" role="status" aria-live="polite" data-toast></p>
           <p class="contact__phone"><a href="tel:{{ h.contact.phone | remove: ' ' }}">{{ h.contact.phone }}</a></p>
           <ul class="socials" aria-label="Profiles">
             {{ socials_html }}

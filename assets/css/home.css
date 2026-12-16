@@ -82,6 +82,11 @@ button {
   cursor: pointer;
 }
 
+::selection {
+  background: rgba(217, 185, 119, 0.32);
+  color: #fff;
+}
+
 :focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 3px;
@@ -456,6 +461,22 @@ main,
   animation: spin 40s linear infinite;
 }
 
+.orbit__canvas {
+  position: absolute;
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+  pointer-events: none;
+}
+
+.orbit.is-js {
+  animation: spin 160s linear infinite;
+}
+
+.orbit.is-js .orbit__planet {
+  display: none;
+}
+
 .orbit__planet {
   position: absolute;
   top: 50%;
@@ -662,6 +683,20 @@ main,
   font-size: 1.25rem;
 }
 
+.glyph {
+  display: block;
+  height: 62px;
+  width: auto;
+  margin: -8px 0 -6px -3px;
+  color: var(--gold);
+  overflow: visible;
+}
+
+.glyph__txt {
+  fill: var(--text);
+  font-family: var(--sans);
+}
+
 .interest h4 {
   font-size: 1.02rem;
   font-weight: 600;
@@ -782,10 +817,11 @@ main,
 }
 
 .project h3 {
-  font-family: var(--serif);
-  font-size: 1.45rem;
+  font-family: var(--sans);
+  font-size: 1.16rem;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
 }
 
 .project__role {
@@ -856,7 +892,8 @@ main,
 }
 
 .project--featured h3 {
-  font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+  font-size: clamp(1.4rem, 2.1vw, 1.75rem);
+  line-height: 1.25;
 }
 
 .project--featured .project__summary {
@@ -1207,15 +1244,97 @@ main,
   font-size: 1.05rem;
 }
 
+.email {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 18px;
+}
+
 .contact__email {
-  display: inline-block;
-  margin-top: 14px;
-  font-family: var(--serif);
-  font-size: clamp(1.6rem, 4vw, 2.5rem);
-  font-weight: 600;
+  font-family: var(--sans);
+  font-size: clamp(1.25rem, 3.4vw, 1.9rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
   color: var(--text);
   border-bottom: 1px solid var(--gold);
-  word-break: break-all;
+  padding-bottom: 2px;
+  overflow-wrap: anywhere;
+  cursor: text;
+  user-select: all;
+  -webkit-user-select: all;
+}
+
+/* Right-click menu for the email address */
+.ctx {
+  position: fixed;
+  z-index: 90;
+  min-width: 210px;
+  padding: 6px;
+  border-radius: 12px;
+  background: #121a30;
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.8);
+  text-align: left;
+}
+
+.ctx[hidden] {
+  display: none;
+}
+
+.ctx button,
+.ctx a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text);
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.ctx button:hover,
+.ctx a:hover,
+.ctx button:focus-visible,
+.ctx a:focus-visible {
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+
+.ctx i {
+  width: 16px;
+  color: var(--gold);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 95;
+  margin: 0;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #14110a !important;
+  font-size: 0.9rem !important;
+  font-weight: 500;
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.3s,
+    transform 0.3s var(--ease);
+}
+
+.toast.is-shown {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 .contact__phone {
@@ -1363,10 +1482,11 @@ main,
 }
 
 .panel__head h2 {
-  font-family: var(--serif);
-  font-size: clamp(1.9rem, 4vw, 2.7rem);
+  font-family: var(--sans);
+  font-size: clamp(1.45rem, 3vw, 2rem);
   font-weight: 600;
-  line-height: 1.12;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
 }
 
 /* Long-form project content inside the panel */

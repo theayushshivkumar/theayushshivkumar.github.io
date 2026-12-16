@@ -3,10 +3,10 @@
 
 hero:
   greeting: "Hi, I’m Ayush."
-  role: "Observational astrophysicist · star & planet formation"
+  role: "Observational & computational astrophysics · star & planet formation"
   pitch: >
-    I use multi-wavelength spectroscopy, from JWST/MIRI to ALMA, to study how protoplanetary disks
-    evolve and build the environments in which planets form. Currently seeking PhD positions.
+    I combine multi-wavelength observations with modelling and radiative-transfer simulations to study
+    star-forming environments, protoplanetary disks and the conditions for planet formation. Currently seeking PhD positions.
   photo: assets/img/profile_2026.jpg
   background: assets/img/hero_disk.jpg
   background_credit: "Background: artist’s impression of a young star and its planet-forming disk · ESO/L. Calçada"
@@ -17,17 +17,17 @@ cv: /assets/pdf/AyushShivkumar_CV_2026.pdf
 about:
   # Large opening sentence of the About section
   intro: >
-    Hello, and welcome! I am an early-career astrophysicist interested in using observations to uncover the physical
-    processes governing the formation and evolution of stars and planetary systems.
+    Hello, and welcome! I am an early-career astrophysicist working at the bridge between observations and models,
+    to understand how stars and planetary systems form.
   # The paragraphs below it. Markdown works: **bold**, [link text](https://...), blank line = new paragraph.
   bio: |
     I recently graduated with a **BS–MS (Integrated Bachelor’s + Master’s) in Physics** from the **Indian Institute of
     Science Education and Research (IISER) Thiruvananthapuram**, with a minor in Data Science. My research focuses on
-    **star and planet formation**, particularly the physical and chemical evolution of protoplanetary disks. I am especially
-    interested in how accretion, disk chemistry and gas dynamics shape the environments where planets form, using
-    multi-wavelength observations from facilities such as **JWST/MIRI**, **VLT**, **CFHT/ESPaDOnS**, **Keck/NIRSPEC**,
-    **ALMA** and **TESS**. I enjoy combining spectroscopy, photometry and modelling to connect observational signatures
-    with the underlying astrophysics.
+    **star and planet formation**: from star-forming clouds and protostellar outflows to protoplanetary disks and the
+    physical and chemical conditions in which planets are born. I work with multi-wavelength data from facilities such as
+    **JWST/MIRI**, **VLT**, **CFHT/ESPaDOnS**, **Keck/NIRSPEC**, **ALMA** and **TESS**, and pair it with **modelling and
+    radiative-transfer simulations**, from LTE slab models of disk molecules to numerical models of radiative processes,
+    to turn what telescopes see into the physics behind it.
 
     Apart from research, I thoroughly enjoy writing about science, technology, and whatever else scratches my brain on my
     [personal blog](https://ayush19shiv.wixsite.com/website). I spend most of my free time listening to music, watching
@@ -35,23 +35,25 @@ about:
     strange comfort of mine since I was very little! I enjoy critically analysing the books, films, podcasts and games I
     consume, a habit that has made its way into how I do research too.
 
-    I am currently seeking **PhD opportunities** in observational astrophysics, with a focus on protoplanetary disks, star
-    formation and circumstellar environments using high-resolution spectroscopy and molecular line modelling.
-  location: "Based in India"
-  status: "Seeking PhD positions in observational astrophysics"
+    I am currently seeking **PhD opportunities** in observational and computational astrophysics, studying star-forming
+    environments, protoplanetary disks and the conditions for planet formation through observations, modelling and
+    simulations.
+  location: "Open to relocation"
+  status: "Seeking PhD positions in observational & computational astrophysics"
   interests:
-    - icon: fa-solid fa-circle-nodes
-      title: Inner-disk chemistry
-      text: Molecular gas (H₂O, OH, CO) in the terrestrial planet-forming zone, probed with JWST/MIRI and LTE slab models.
-    - icon: fa-solid fa-wave-square
+    # "svg" picks a custom drawn icon (disk or lines); otherwise "icon" is a Font Awesome class
+    - svg: disk
+      title: Disk chemistry
+      text: Warm molecular gas (CO, H₂O, HCN) in planet-forming zones, from JWST spectra and LTE slab models.
+    - svg: lines
       title: Accretion & variability
-      text: How accretion and stellar irradiation shape the disk over days to years, using multi-epoch spectra and TESS light curves.
+      text: How accretion and stellar irradiation reshape young disks over days to years, from multi-epoch spectra and light curves.
     - icon: fa-solid fa-wind
-      title: Outflows & feedback
-      text: Protostellar jets, molecular outflows and the kinematics of dense gas in young star-forming regions with ALMA.
+      title: Star-forming environments
+      text: Protostellar outflows, dense-gas kinematics and feedback in young clusters, from ALMA and infrared surveys.
     - icon: fa-solid fa-satellite-dish
-      title: Multi-wavelength spectroscopy
-      text: Combining optical, infrared and (sub)millimetre data to connect observed signatures to the underlying physics.
+      title: Observations × simulations
+      text: Radiative-transfer and spectral modelling that link what telescopes see to the conditions for planet formation.
 
 education:
   - degree: BS–MS Dual Degree in Physics
@@ -85,7 +87,7 @@ skills:
       - Herschel PACS & SPIRE
       - Fermi-GBM
       - 2MASS
-  - title: Techniques
+  - title: Modelling & analysis
     icon: fa-solid fa-chart-line
     items:
       - Spectral line analysis & continuum fitting
@@ -123,7 +125,7 @@ skills:
 
 contact:
   note: >
-    I’m currently applying for PhD positions in observational astrophysics. Feel free to reach out about
+    I’m currently applying for PhD positions in observational and computational astrophysics. Feel free to reach out about
     research opportunities, collaborations or scientific discussions.
   email: ayush19shiv@gmail.com
   phone: "+91 9136111713"
