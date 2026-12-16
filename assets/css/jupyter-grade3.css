@@ -30,6 +30,14 @@ a:focus {
   -webkit-font-smoothing: antialiased !important;
 }
 
+.fa-arrow-up:before {
+  font-size: 14px;
+}
+
+.fa-arrow-down:before {
+  font-size: 14px;
+}
+
 
 #logout {
   font-family: "Proxima Nova", sans-serif;
@@ -576,6 +584,18 @@ hr {
   -webkit-box-shadow: none;
   box-shadow: none;
   z-index: 10;
+}
+
+#clusters > a {
+  color: #ef5c00;
+  text-decoration: underline;
+  cursor: auto;
+}
+
+#clusters > a:hover {
+  color: #126dce;
+  text-decoration: underline;
+  cursor: auto;
 }
 
 mark,
