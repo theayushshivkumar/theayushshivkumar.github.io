@@ -306,7 +306,8 @@
 
   function loadPdf() {
     if (pdfLoading) return pdfLoading;
-    var base = (window.HOME && window.HOME.pdfjs) || "/assets/js/pdfjs/";
+    // resolve against the page (not this script) so relative paths work too
+    var base = new URL((window.HOME && window.HOME.pdfjs) || "/assets/js/pdfjs/", document.baseURI).href;
     pdfLoading = import(base + "pdf.min.mjs")
       .then(function (lib) {
         lib.GlobalWorkerOptions.workerSrc = base + "pdf.worker.min.mjs";
