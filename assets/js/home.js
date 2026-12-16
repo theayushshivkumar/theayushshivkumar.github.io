@@ -277,7 +277,9 @@
     panelBody.innerHTML = "";
     panelBody.appendChild(tpl.content.cloneNode(true));
     panelBody.scrollTop = 0;
-    panelPage.href = tpl.getAttribute("data-url");
+    // only accept a site-relative or http(s) URL for the "Open as page" link
+    var pageUrl = tpl.getAttribute("data-url") || "";
+    panelPage.href = /^(\/(?!\/)|https?:\/\/)/.test(pageUrl) ? pageUrl : "#";
     // let figures load lazily inside the panel and fall back from missing webp sizes
     panelBody.querySelectorAll("img").forEach(function (img) {
       img.loading = "lazy";
@@ -372,10 +374,15 @@
         renderPdf();
       })
       .catch(function () {
-        statusEl.innerHTML =
-          'The CV preview couldn’t load here. <a href="' +
-          pagesEl.getAttribute("data-src") +
-          '" target="_blank" rel="noopener">Open the PDF</a> instead.';
+        // build the fallback with DOM methods rather than HTML strings
+        var link = document.createElement("a");
+        link.href = pagesEl.getAttribute("data-src");
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = "Open the PDF";
+        statusEl.textContent = "The CV preview couldn’t load here. ";
+        statusEl.appendChild(link);
+        statusEl.appendChild(document.createTextNode(" instead."));
       });
   }
 
