@@ -35,11 +35,11 @@ about:
     strange comfort of mine since I was very little! I enjoy critically analysing the books, films, podcasts and games I
     consume, a habit that has made its way into how I do research too.
 
-    I am currently seeking **PhD opportunities** in observational and computational astrophysics, studying star-forming
-    environments, protoplanetary disks and the conditions for planet formation through observations, modelling and
-    simulations.
+    I am currently seeking **PhD opportunities** on protoplanetary disks and planet formation: disk chemistry and the
+    building blocks of planets, accretion and variability in young stars, and the star-forming environments that shape
+    them, combining observations with modelling and radiative-transfer simulations.
   location: "Open to relocation"
-  status: "Seeking PhD positions in observational & computational astrophysics"
+  status: "Seeking PhD positions on protoplanetary disks, accretion & star–planet formation"
   interests:
     # "svg" picks a custom drawn icon (disk or lines); otherwise "icon" is a Font Awesome class
     - svg: disk
@@ -125,7 +125,8 @@ skills:
 
 contact:
   note: >
-    I’m currently applying for PhD positions in observational and computational astrophysics. Feel free to reach out about
-    research opportunities, collaborations or scientific discussions.
+    I’m applying for PhD positions on protoplanetary disks and the building blocks of planets: disk chemistry, accretion and
+    variability in young stars, and how star-forming environments shape planet formation. Feel free to reach out about research
+    opportunities, collaborations or scientific discussions.
   email: ayush19shiv@gmail.com
   phone: "+91 9136118713"
